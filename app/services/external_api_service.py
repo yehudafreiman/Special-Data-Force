@@ -1,19 +1,20 @@
 from pymongo import MongoClient
-uri = "mongodb+srv://meirg:HxDGLWDvLaLvgJBV@cluster0.a8kyzcd.mongodb.net/"
-client = MongoClient(uri)
-try:
-    # start example code here
+URI = "mongodb+srv://meirg:HxDGLWDvLaLvgJBV@cluster0.a8kyzcd.mongodb.net/"
 
-    # end example code here
+def connect_to_db(): 
+    try:
+        client = MongoClient(URI)
+        print("Connected successfully")
+        return client
+    except Exception as e:
+        raise Exception("Error: can't connect to db", e)
+    
 
-    client.admin.command("ping")
-    print("Connected successfully")
+conn = connect_to_db()
+mydb = conn["special_data_force"]
+mycol = mydb[""]
 
-    # other application code
+mydict = { "name": "John", "address": "Highway 37" }
 
-    client.close()
-
-except Exception as e:
-    raise Exception(
-        "The following error occurred: ", e)
+x = mycol.insert_one(mydict)
 
