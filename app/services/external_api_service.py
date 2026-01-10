@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 import requests
 
@@ -8,7 +9,11 @@ def load_external_data(url):
 
 
 def save_to_json_file(data):
-    with open("events.json", "a") as file:
+    """'(__file__)'         -> this file,
+    '.parent.parent.parent' -> back to root directory,
+    '/"data"/"events.json'  -> go to correct file"""
+    file_path = Path(__file__).parent.parent.parent/"data"/"events.json"
+    with open(file_path, "a") as file:
         file.write(json.dumps(data))
     return True
 
