@@ -7,5 +7,5 @@ run:
 uvicorn main:app --reload
 
 check:
-curl http://127.0.0.1:8000/
+curl -X POST http://localhost:8000/saveEventsToFile
 
