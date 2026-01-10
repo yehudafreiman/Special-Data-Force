@@ -13,7 +13,7 @@ def save_to_json_file(data):
     '.parent.parent.parent' -> back to root directory,
     '/"data"/"events.json'  -> go to correct file"""
     file_path = Path(__file__).parent.parent.parent/"data"/"events.json"
-    with open(file_path, "a") as file:
+    with open(file_path, "w") as file:
         file.write(json.dumps(data))
     return True
 
