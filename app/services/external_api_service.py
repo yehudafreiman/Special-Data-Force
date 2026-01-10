@@ -1,20 +1,25 @@
 from pymongo import MongoClient
-URI = "mongodb+srv://meirg:HxDGLWDvLaLvgJBV@cluster0.a8kyzcd.mongodb.net/"
+import os 
+from dotenv import load_dotenv
 
-def connect_to_db(): 
-    try:
-        client = MongoClient(URI)
-        print("Connected successfully")
-        return client
-    except Exception as e:
-        raise Exception("Error: can't connect to db", e)
+load_dotenv()
+URI = os.getenv("URI")
+
+class DBConnection:
+
+    @staticmethod
+    def connect_to_db(): 
+        try:
+            client = MongoClient(URI)
+            print("Connected successfully")
+            return client
+        except Exception as e:
+            raise Exception("Error: can't connect to db", e)
     
 
-conn = connect_to_db()
-mydb = conn["special_data_force"]
-mycol = mydb[""]
+class DBCrud:
 
-mydict = { "name": "John", "address": "Highway 37" }
-
-x = mycol.insert_one(mydict)
+    conn = DBConnection.connect_to_db()
+    mydb = conn["special_data_force"]
+    mycol = mydb["data_force"] 
 

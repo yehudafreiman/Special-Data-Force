@@ -1,0 +1,33 @@
+[
+    {
+  "people": [
+    {
+      "id": 1,
+      "first_name": "David",
+      "last_name": "Cohen"
+    },
+    {
+      "id": 2,
+      "first_name": "Moshe",
+      "last_name": "Levi"
+    },
+    {
+      "id": 3,
+      "first_name": "Yaakov",
+      "last_name": "Ben-Ami"
+    }
+  ]
+},
+{
+  "teams": {
+    "engineering": [
+      { "id": 1, "name": "David Cohen" },
+      { "id": 2, "name": "Moshe Levi" }
+    ],
+    "operations": [
+      { "id": 3, "name": "Yaakov Ben-Ami" }
+    ]
+  }
+}
+
+]
